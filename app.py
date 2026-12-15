@@ -31,18 +31,17 @@ st.set_page_config(
 
 st.title("🎬 Movie Recommendation System")
 st.write("Select a genre to get 5 movie recommendations.")
-
 @st.cache_data
 def load_movies():
     df = pd.read_csv("tmdb_5000_movies.csv")
     credits = pd.read_csv("credits_small.csv")
 
-df = df.merge(
-    credits,
-    left_on="id",
-    right_on="movie_id",
-    how="left"
-)
+    df = df.merge(
+        credits,
+        left_on="id",
+        right_on="movie_id",
+        how="left"
+    )
 
     def extract_genres(genre):
         try:
@@ -52,7 +51,9 @@ df = df.merge(
             return []
 
     df["genre_names"] = df["genres"].apply(extract_genres)
+
     return df
+
 
 movies = load_movies()
 
@@ -66,7 +67,6 @@ selected_genre = st.selectbox(
     "Choose Movie Category",
     all_genres
 )
-
 if st.button("Recommend Movies"):
 
     results = movies[
@@ -98,3 +98,5 @@ if st.button("Recommend Movies"):
     st.divider()
 
    
+
+
