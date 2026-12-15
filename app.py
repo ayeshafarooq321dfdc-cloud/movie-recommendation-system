@@ -1,58 +1,58 @@
 
 import streamlit as st
-import pickle
+import pandas as pd
+import ast
 
-# Load trained model
-movies = pickle.load(open("movies.pkl", "rb"))
-similarity = pickle.load(open("similarity.pkl", "rb"))
-
-# Website title
 st.set_page_config(
     page_title="Movie Recommendation System",
-    page_icon="🎬",
-    layout="wide"
+    page_icon="🎬"
 )
 
 st.title("🎬 Movie Recommendation System")
-st.write("Find movies similar to your favourite movie!")
+st.write("Select a genre to get 5 movie recommendations.")
 
-# Movie selection dropdown
-movie_list = movies["title"].dropna().tolist()
+@st.cache_data
+def load_movies():
+    df = pd.read_csv("tmdb_5000_movies.csv")
 
-selected_movie = st.selectbox(
-    "Select your favourite movie:",
-    movie_list
+    def extract_genres(genre):
+        try:
+            data = ast.literal_eval(genre)
+            return [g["name"] for g in data]
+        except:
+            return []
+
+    df["genre_names"] = df["genres"].apply(extract_genres)
+    return df
+
+movies = load_movies()
+
+all_genres = sorted(set(
+    genre
+    for genre_list in movies["genre_names"]
+    for genre in genre_list
+))
+
+selected_genre = st.selectbox(
+    "Choose Movie Category",
+    all_genres
 )
 
-# Recommendation function
-def recommend(movie):
-    movie_index = movies[movies["title"] == movie].index[0]
+if st.button("Recommend Movies"):
 
-    distances = similarity[movie_index]
+    results = movies[
+        movies["genre_names"].apply(
+            lambda genres: selected_genre in genres
+        )
+    ]
 
-    movie_list = sorted(
-        list(enumerate(distances)),
-        reverse=True,
-        key=lambda x: x[1]
-    )[1:6]
+    results = results.sort_values(
+        "popularity",
+        ascending=False
+    ).drop_duplicates("original_title").head(5)
 
-    recommendations = []
+    st.success(f"Top 5 {selected_genre} Movies")
 
-    for i in movie_list:
-        recommendations.append(movies.iloc[i[0]])
-
-    return recommendations
-
-# Recommend button
-if st.button("Recommend Movies 🎥"):
-
-    recommendations = recommend(selected_movie)
-
-    st.subheader("Recommended Movies")
-
-    for movie in recommendations:
-        st.markdown("---")
-        st.subheader("🍿 " + movie["title"])
-
-        if "overview" in movie and isinstance(movie["overview"], str):
-            st.write(movie["overview"])
+    for i, (_, movie) in enumerate(results.iterrows(), 1):
+        st.subheader(f"{i}. {movie['original_title']}")
+        st.write(movie["overview"])
