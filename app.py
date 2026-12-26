@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import ast
 import requests
+from urllib.parse import quote_plus
 
 # -------------------------------
 # PAGE SETTINGS
@@ -95,6 +96,38 @@ def get_poster(movie_id):
 
 
 # -------------------------------
+# TRAILER LINK
+# -------------------------------
+
+def get_trailer_link(movie_name):
+
+    query = quote_plus(
+        movie_name + " official trailer"
+    )
+
+    return (
+        "https://www.youtube.com/results?search_query="
+        + query
+    )
+
+
+# -------------------------------
+# FULL MOVIE SEARCH LINK
+# -------------------------------
+
+def get_full_movie_link(movie_name):
+
+    query = quote_plus(
+        movie_name + " full movie legal streaming Pakistan"
+    )
+
+    return (
+        "https://www.google.com/search?q="
+        + query
+    )
+
+
+# -------------------------------
 # WEBSITE TITLE
 # -------------------------------
 
@@ -106,6 +139,7 @@ st.write(
 )
 
 if not TMDB_API_KEY:
+
     st.warning(
         "TMDB API key missing. "
         "Please add TMDB_API_KEY in Streamlit Secrets."
@@ -124,9 +158,11 @@ movies = load_movies()
 # -------------------------------
 
 all_genres = sorted({
+
     genre
     for genre_list in movies["genre_names"]
     for genre in genre_list
+
 })
 
 if all_genres:
@@ -178,8 +214,10 @@ if all_genres:
                 start=1
             ):
 
+                movie_name = movie["original_title"]
+
                 st.subheader(
-                    f"{i}. {movie['original_title']}"
+                    f"{i}. {movie_name}"
                 )
 
                 col1, col2 = st.columns([1, 2])
@@ -202,11 +240,8 @@ if all_genres:
                 with col2:
 
                     rating = movie["vote_average"]
-
                     cast = movie["cast"]
-
                     director = movie["director"]
-
                     overview = movie["overview"]
 
                     if pd.isna(rating):
@@ -228,6 +263,28 @@ if all_genres:
                     st.write("🎬 Director:", director)
 
                     st.write("📖 Overview:", overview)
+
+                    # -------------------------------
+                    # MOVIE WATCH LINKS
+                    # -------------------------------
+
+                    trailer_url = get_trailer_link(
+                        movie_name
+                    )
+
+                    full_movie_url = get_full_movie_link(
+                        movie_name
+                    )
+
+                    st.link_button(
+                        "▶ Watch Trailer",
+                        trailer_url
+                    )
+
+                    st.link_button(
+                        "🍿 Find Full Movie",
+                        full_movie_url
+                    )
 
                 st.divider()
 
