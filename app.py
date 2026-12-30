@@ -57,6 +57,60 @@ def load_movies():
 
 
 # -------------------------------
+# GET MOVIE POSTER
+# -------------------------------
+
+def get_poster(movie_id):
+
+    if not TMDB_API_KEY:
+        return None
+
+    url = f"https://api.themoviedb.org/3/movie/{int(movie_id)}"
+
+    try:
+
+        response = requests.get(
+            url,
+            params={"api_key": TMDB_API_KEY},
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        poster_path = data.get("poster_path")
+
+        if poster_path:
+
+            return (
+                "https://image.tmdb.org/t/p/w500"
+                + poster_path
+            )
+
+    except requests.RequestException:
+        return None
+
+    return None
+
+
+# -------------------------------
+# TRAILER LINK
+# -------------------------------
+
+def get_trailer_link(movie_name):
+
+    query = quote_plus(
+        movie_name + " official trailer"
+    )
+
+    return (
+        "https://www.youtube.com/results?search_query="
+        + query
+    )
+
+
+# -------------------------------
 # FULL MOVIE SEARCH LINK
 # -------------------------------
 
@@ -146,7 +200,13 @@ if all_genres:
 
         else:
 
-                       # DISPLAY MOVIES
+            st.success(
+                f"Top 5 {selected_genre} Movies Recommended!"
+            )
+
+            # -------------------------------
+            # DISPLAY MOVIES
+            # -------------------------------
 
             for i, (_, movie) in enumerate(
                 recommendations.iterrows(),
@@ -155,26 +215,78 @@ if all_genres:
 
                 movie_name = movie["original_title"]
 
-                st.subheader(f"{i}. {movie_name}")
+                st.subheader(
+                    f"{i}. {movie_name}"
+                )
 
-                cast = movie["cast"]
-                director = movie["director"]
-                overview = movie["overview"]
+                col1, col2 = st.columns([1, 2])
 
-                if pd.isna(cast):
-                    cast = "Not available"
+                with col1:
 
-                if pd.isna(director):
-                    director = "Not available"
+                    poster = get_poster(movie["id"])
 
-                if pd.isna(overview):
-                    overview = "Not available"
+                    if poster:
 
-                st.write("🎭 Cast:", cast)
-                st.write("🎬 Director:", director)
-                st.write("📖 Overview:", overview)
+                        st.image(
+                            poster,
+                            width=200
+                        )
+
+                    else:
+
+                        st.write("Poster not available")
+
+                with col2:
+
+                    rating = movie["vote_average"]
+                    cast = movie["cast"]
+                    director = movie["director"]
+                    overview = movie["overview"]
+
+                    if pd.isna(rating):
+                        rating = "Not available"
+
+                    if pd.isna(cast):
+                        cast = "Not available"
+
+                    if pd.isna(director):
+                        director = "Not available"
+
+                    if pd.isna(overview):
+                        overview = "Not available"
+
+                    st.write("⭐ Rating:", rating, "/10")
+
+                    st.write("🎭 Cast:", cast)
+
+                    st.write("🎬 Director:", director)
+
+                    st.write("📖 Overview:", overview)
+
+                    # -------------------------------
+                    # MOVIE WATCH LINKS
+                    # -------------------------------
+
+                    trailer_url = get_trailer_link(
+                        movie_name
+                    )
+
+                    full_movie_url = get_full_movie_link(
+                        movie_name
+                    )
+
+                    st.link_button(
+                        "▶ Watch Trailer",
+                        trailer_url
+                    )
+
+                    st.link_button(
+                        "🍿 Find Full Movie",
+                        full_movie_url
+                    )
 
                 st.divider()
+
 else:
 
     st.error("No movie genres found in the dataset.")
