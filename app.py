@@ -134,8 +134,8 @@ def get_full_movie_link(movie_name):
 st.title("🎬  Recommendation ")
 
 st.write(
-    "Select your favorite movie genre "
-    "and discover recommended movies."
+    ".................... "
+    "...................."
 )
 
 if not TMDB_API_KEY:
