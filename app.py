@@ -131,7 +131,7 @@ def get_full_movie_link(movie_name):
 # WEBSITE TITLE
 # -------------------------------
 
-st.title("🎬 Movie Recommendation System")
+st.title("🎬  Recommendation ")
 
 st.write(
     "Select your favorite movie genre "
