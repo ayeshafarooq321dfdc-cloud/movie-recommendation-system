@@ -242,8 +242,7 @@ if all_genres:
                     # MOVIE WATCH LINKS
                     # -------------------------------
 
-                    trailer_url = get_trailer_link(
-                        movie_name
+                   
                     )
 
                     full_movie_url = get_full_movie_link(
