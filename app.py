@@ -168,7 +168,7 @@ all_genres = sorted({
 if all_genres:
 
     selected_genre = st.selectbox(
-        "🎭 Select Movie Genre",
+        "🎭 Select Movie.......",
         all_genres
     )
 
