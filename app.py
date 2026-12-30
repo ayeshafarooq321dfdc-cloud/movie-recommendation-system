@@ -238,20 +238,6 @@ if all_genres:
                         st.write("Poster not available")
 
                 with col2:
-
-                    director = movie["director"]
-                    overview = movie["overview"]
-
-                    if pd.isna(director):
-                        director = "Not available"
-
-                    if pd.isna(overview):
-                        overview = "Not available"
-
-                    st.write("🎬 Director:", director)
-
-                    st.write("📖 Overview:", overview)
-
                     # -------------------------------
                     # MOVIE WATCH LINKS
                     # -------------------------------
