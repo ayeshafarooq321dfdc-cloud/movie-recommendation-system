@@ -243,8 +243,7 @@ if all_genres:
                     director = movie["director"]
                     overview = movie["overview"]
 
-                    if pd.isna(rating):
-                        rating = "Not available"
+                   
 
                     if pd.isna(cast):
                         cast = "Not available"
