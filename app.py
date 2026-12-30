@@ -57,44 +57,6 @@ def load_movies():
 
 
 # -------------------------------
-# GET MOVIE POSTER
-# -------------------------------
-
-def get_poster(movie_id):
-
-    if not TMDB_API_KEY:
-        return None
-
-    url = f"https://api.themoviedb.org/3/movie/{int(movie_id)}"
-
-    try:
-
-        response = requests.get(
-            url,
-            params={"api_key": TMDB_API_KEY},
-            timeout=10
-        )
-
-        response.raise_for_status()
-
-        data = response.json()
-
-        poster_path = data.get("poster_path")
-
-        if poster_path:
-
-            return (
-                "https://image.tmdb.org/t/p/w500"
-                + poster_path
-            )
-
-    except requests.RequestException:
-        return None
-
-    return None
-
-
-# -------------------------------
 # FULL MOVIE SEARCH LINK
 # -------------------------------
 
@@ -187,40 +149,6 @@ if all_genres:
             st.success(
                 f"Top 5 {selected_genre} Movies Recommended!"
             )
-
-            # -------------------------------
-            # DISPLAY MOVIES
-            # -------------------------------
-
-            for i, (_, movie) in enumerate(
-                recommendations.iterrows(),
-                start=1
-            ):
-
-                movie_name = movie["original_title"]
-
-                st.subheader(
-                    f"{i}. {movie_name}"
-                )
-
-                col1, col2 = st.columns([1, 2])
-
-                with col1:
-
-                    poster = get_poster(movie["id"])
-
-                    if poster:
-
-                        st.image(
-                            poster,
-                            width=200
-                        )
-
-                    else:
-
-                        st.write("Poster not available")
-
-                with col2:
 
                     rating = movie["vote_average"]
                     cast = movie["cast"]
