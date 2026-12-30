@@ -247,19 +247,6 @@ if all_genres:
 
                     st.write("📖 Overview:", overview)
 
-                    # -------------------------------
-                    # MOVIE WATCH LINKS
-                    # -------------------------------
-
-                    full_movie_url = get_full_movie_link(
-                        movie_name
-                    )
-
-                    st.link_button(
-                        "🍿 Find Full Movie",
-                        full_movie_url
-                    )
-
                 st.divider()
 
 else:
