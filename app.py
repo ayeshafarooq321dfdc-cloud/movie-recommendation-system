@@ -176,7 +176,7 @@ if all_genres:
     # RECOMMEND BUTTON
     # -------------------------------
 
-    if st.button("Recommend Movies"):
+    if st.button("Movies"):
 
         recommendations = movies[
             movies["genre_names"].apply(
@@ -239,7 +239,6 @@ if all_genres:
 
                 with col2:
 
-                    rating = movie["vote_average"]
                     cast = movie["cast"]
                     director = movie["director"]
                     overview = movie["overview"]
