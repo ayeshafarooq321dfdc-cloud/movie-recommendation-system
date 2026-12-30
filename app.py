@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import ast
@@ -131,11 +130,11 @@ def get_full_movie_link(movie_name):
 # WEBSITE TITLE
 # -------------------------------
 
-st.title("🎬  Recommendation ")
+st.title("🎬 Movie Recommendation System")
 
 st.write(
-    ".................... "
-    "...................."
+    "Select your favorite movie genre "
+    "and discover recommended movies."
 )
 
 if not TMDB_API_KEY:
@@ -168,7 +167,7 @@ all_genres = sorted({
 if all_genres:
 
     selected_genre = st.selectbox(
-        "🎭 Select Movie.......",
+        "🎭 Select Movie Genre",
         all_genres
     )
 
@@ -176,7 +175,7 @@ if all_genres:
     # RECOMMEND BUTTON
     # -------------------------------
 
-    if st.button("Movies"):
+    if st.button("Recommend Movies"):
 
         recommendations = movies[
             movies["genre_names"].apply(
@@ -238,11 +237,38 @@ if all_genres:
                         st.write("Poster not available")
 
                 with col2:
+
+                    rating = movie["vote_average"]
+                    cast = movie["cast"]
+                    director = movie["director"]
+                    overview = movie["overview"]
+
+                    if pd.isna(rating):
+                        rating = "Not available"
+
+                    if pd.isna(cast):
+                        cast = "Not available"
+
+                    if pd.isna(director):
+                        director = "Not available"
+
+                    if pd.isna(overview):
+                        overview = "Not available"
+
+                    st.write("⭐ Rating:", rating, "/10")
+
+                    st.write("🎭 Cast:", cast)
+
+                    st.write("🎬 Director:", director)
+
+                    st.write("📖 Overview:", overview)
+
                     # -------------------------------
                     # MOVIE WATCH LINKS
                     # -------------------------------
 
-                   
+                    trailer_url = get_trailer_link(
+                        movie_name
                     )
 
                     full_movie_url = get_full_movie_link(
