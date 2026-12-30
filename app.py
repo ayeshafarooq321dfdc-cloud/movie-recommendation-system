@@ -95,22 +95,6 @@ def get_poster(movie_id):
 
 
 # -------------------------------
-# TRAILER LINK
-# -------------------------------
-
-def get_trailer_link(movie_name):
-
-    query = quote_plus(
-        movie_name + " official trailer"
-    )
-
-    return (
-        "https://www.youtube.com/results?search_query="
-        + query
-    )
-
-
-# -------------------------------
 # FULL MOVIE SEARCH LINK
 # -------------------------------
 
@@ -267,17 +251,8 @@ if all_genres:
                     # MOVIE WATCH LINKS
                     # -------------------------------
 
-                    trailer_url = get_trailer_link(
-                        movie_name
-                    )
-
                     full_movie_url = get_full_movie_link(
                         movie_name
-                    )
-
-                    st.link_button(
-                        "▶ Watch Trailer",
-                        trailer_url
                     )
 
                     st.link_button(
