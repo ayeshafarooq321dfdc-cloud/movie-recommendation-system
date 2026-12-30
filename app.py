@@ -255,8 +255,6 @@ if all_genres:
                     if pd.isna(overview):
                         overview = "Not available"
 
-                    st.write("⭐ Rating:", rating, "/10")
-
                     st.write("🎭 Cast:", cast)
 
                     st.write("🎬 Director:", director)
