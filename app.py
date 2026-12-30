@@ -146,37 +146,35 @@ if all_genres:
 
         else:
 
-            st.success(
-                f"Top 5 {selected_genre} Movies Recommended!"
-            )
+                       # DISPLAY MOVIES
 
-                    rating = movie["vote_average"]
-                    cast = movie["cast"]
-                    director = movie["director"]
-                    overview = movie["overview"]
+            for i, (_, movie) in enumerate(
+                recommendations.iterrows(),
+                start=1
+            ):
 
-                    if pd.isna(rating):
-                        rating = "Not available"
+                movie_name = movie["original_title"]
 
-                    if pd.isna(cast):
-                        cast = "Not available"
+                st.subheader(f"{i}. {movie_name}")
 
-                    if pd.isna(director):
-                        director = "Not available"
+                cast = movie["cast"]
+                director = movie["director"]
+                overview = movie["overview"]
 
-                    if pd.isna(overview):
-                        overview = "Not available"
+                if pd.isna(cast):
+                    cast = "Not available"
 
-                    st.write("⭐ Rating:", rating, "/10")
+                if pd.isna(director):
+                    director = "Not available"
 
-                    st.write("🎭 Cast:", cast)
+                if pd.isna(overview):
+                    overview = "Not available"
 
-                    st.write("🎬 Director:", director)
-
-                    st.write("📖 Overview:", overview)
+                st.write("🎭 Cast:", cast)
+                st.write("🎬 Director:", director)
+                st.write("📖 Overview:", overview)
 
                 st.divider()
-
 else:
 
     st.error("No movie genres found in the dataset.")
