@@ -238,14 +238,11 @@ if all_genres:
 
                 with col2:
 
-                    rating = movie["vote_average"]
                     cast = movie["cast"]
                     director = movie["director"]
                     overview = movie["overview"]
 
-                    if pd.isna(rating):
-                        rating = "Not available"
-
+                   
                     if pd.isna(cast):
                         cast = "Not available"
 
@@ -255,7 +252,6 @@ if all_genres:
                     if pd.isna(overview):
                         overview = "Not available"
 
-                    st.write("⭐ Rating:", rating, "/10")
 
                     st.write("🎭 Cast:", cast)
 
