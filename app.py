@@ -9,7 +9,7 @@ from urllib.parse import quote_plus
 # -------------------------------
 
 st.set_page_config(
-    page_title="Movie Recommendation System",
+    page_title=" System",
     page_icon="🎬",
     layout="wide"
 )
