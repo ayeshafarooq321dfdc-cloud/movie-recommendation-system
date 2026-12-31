@@ -223,12 +223,7 @@ if all_genres:
 
                         st.write("Poster not available")
 
-                with col2:
-
-                    
-                  
-                    
-                st.divider()
+            
 
 else:
 
