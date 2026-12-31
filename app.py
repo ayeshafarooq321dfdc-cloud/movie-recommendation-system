@@ -226,22 +226,12 @@ if all_genres:
                 with col2:
 
                     
-                    # -------------------------------
-                    # MOVIE WATCH LINKS
-                    # -------------------------------
-
-                    trailer_url = get_trailer_link(
-                        movie_name
-                    )
-
+                  
                     full_movie_url = get_full_movie_link(
                         movie_name
                     )
 
-                    st.link_button(
-                        "▶ Watch Trailer",
-                        trailer_url
-                    )
+                   
 
                     st.link_button(
                         "🍿 Find Full Movie",
