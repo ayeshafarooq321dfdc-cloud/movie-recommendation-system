@@ -192,7 +192,7 @@ if all_genres:
             subset="original_title"
         )
 
-        recommendations = recommendations.head(11)
+        recommendations = recommendations.head(5)
 
         if recommendations.empty:
 
