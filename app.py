@@ -206,23 +206,7 @@ if all_genres:
                     f"{i}. {movie_name}"
                 )
 
-                col1, col2 = st.columns([1, 2])
-
-                with col1:
-
-                    poster = get_poster(movie["id"])
-
-                    if poster:
-
-                        st.image(
-                            poster,
-                            width=200
-                        )
-
-                    else:
-
-                        st.write("Poster not available")
-
+              
             
 
 else:
