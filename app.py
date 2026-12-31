@@ -94,20 +94,7 @@ def get_poster(movie_id):
     return None
 
 
-# -------------------------------
-# TRAILER LINK
-# -------------------------------
 
-def get_trailer_link(movie_name):
-
-    query = quote_plus(
-        movie_name + " official trailer"
-    )
-
-    return (
-        "https://www.youtube.com/results?search_query="
-        + query
-    )
 
 
 # -------------------------------
