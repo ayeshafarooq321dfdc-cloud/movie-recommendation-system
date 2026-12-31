@@ -9,7 +9,7 @@ from urllib.parse import quote_plus
 # -------------------------------
 
 st.set_page_config(
-    page_title=" System",
+    page_title="Movie Recommendation System",
     page_icon="🎬",
     layout="wide"
 )
@@ -94,7 +94,20 @@ def get_poster(movie_id):
     return None
 
 
+# -------------------------------
+# TRAILER LINK
+# -------------------------------
 
+def get_trailer_link(movie_name):
+
+    query = quote_plus(
+        movie_name + " official trailer"
+    )
+
+    return (
+        "https://www.youtube.com/results?search_query="
+        + query
+    )
 
 
 # -------------------------------
@@ -117,11 +130,11 @@ def get_full_movie_link(movie_name):
 # WEBSITE TITLE
 # -------------------------------
 
-st.title("🎬  System")
+st.title("🎬 Movie Recommendation System")
 
 st.write(
-    " "
-    "."
+    "Select your favorite movie genre "
+    "and discover recommended movies."
 )
 
 if not TMDB_API_KEY:
@@ -206,8 +219,73 @@ if all_genres:
                     f"{i}. {movie_name}"
                 )
 
-              
-            
+                col1, col2 = st.columns([1, 2])
+
+                with col1:
+
+                    poster = get_poster(movie["id"])
+
+                    if poster:
+
+                        st.image(
+                            poster,
+                            width=200
+                        )
+
+                    else:
+
+                        st.write("Poster not available")
+
+                with col2:
+
+                    rating = movie["vote_average"]
+                    cast = movie["cast"]
+                    director = movie["director"]
+                    overview = movie["overview"]
+
+                    if pd.isna(rating):
+                        rating = "Not available"
+
+                    if pd.isna(cast):
+                        cast = "Not available"
+
+                    if pd.isna(director):
+                        director = "Not available"
+
+                    if pd.isna(overview):
+                        overview = "Not available"
+
+                    st.write("⭐ Rating:", rating, "/10")
+
+                    st.write("🎭 Cast:", cast)
+
+                    st.write("🎬 Director:", director)
+
+                    st.write("📖 Overview:", overview)
+
+                    # -------------------------------
+                    # MOVIE WATCH LINKS
+                    # -------------------------------
+
+                    trailer_url = get_trailer_link(
+                        movie_name
+                    )
+
+                    full_movie_url = get_full_movie_link(
+                        movie_name
+                    )
+
+                    st.link_button(
+                        "▶ Watch Trailer",
+                        trailer_url
+                    )
+
+                    st.link_button(
+                        "🍿 Find Full Movie",
+                        full_movie_url
+                    )
+
+                st.divider()
 
 else:
 
