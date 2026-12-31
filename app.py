@@ -238,27 +238,7 @@ if all_genres:
 
                 with col2:
 
-                    cast = movie["cast"]
-                    director = movie["director"]
-                    overview = movie["overview"]
-
-                   
-                    if pd.isna(cast):
-                        cast = "Not available"
-
-                    if pd.isna(director):
-                        director = "Not available"
-
-                    if pd.isna(overview):
-                        overview = "Not available"
-
-
-                    st.write("🎭 Cast:", cast)
-
-                    st.write("🎬 Director:", director)
-
-                    st.write("📖 Overview:", overview)
-
+                    
                     # -------------------------------
                     # MOVIE WATCH LINKS
                     # -------------------------------
